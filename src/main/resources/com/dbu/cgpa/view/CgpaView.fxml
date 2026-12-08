@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.dbu.cgpa.controller.CgpaController"
+      spacing="16" styleClass="root-container" prefWidth="860" prefHeight="720">
+
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <!-- Header Section -->
+    <VBox spacing="4" styleClass="header-box">
+        <Label text="CGPA Calculator" styleClass="app-title"/>
+        <Label text="Debre Berhan University — Academic Standing &amp; Grade Point Average System" styleClass="app-subtitle"/>
+    </VBox>
+
+    <!-- Course Input Form (Wireframe Match) -->
+    <VBox spacing="12" styleClass="card-box">
+        <Label text="Course Information Entry" styleClass="section-title"/>
+
+        <GridPane hgap="16" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110" prefWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="240"/>
+                <ColumnConstraints minWidth="90" prefWidth="100"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="180"/>
+            </columnConstraints>
+
+            <!-- Row 0: Course Title -->
+            <Label text="Course Title:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="field-label"/>
+            <TextField fx:id="titleField" promptText="e.g., Object Oriented Programming"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.columnSpan="3" styleClass="form-input"/>
+
+            <!-- Row 1: Code and Credit -->
+            <Label text="Code:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="field-label"/>
+            <TextField fx:id="codeField" promptText="e.g., CoSc2022"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="form-input"/>
+
+            <Label text="Credit:" GridPane.rowIndex="1" GridPane.columnIndex="2" styleClass="field-label"/>
+            <TextField fx:id="creditField" promptText="e.g., 5"
+                       GridPane.rowIndex="1" GridPane.columnIndex="3" styleClass="form-input"/>
+
+            <!-- Row 2: Score (0-100) and Letter Grade -->
+            <Label text="Score (0-100):" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="field-label"/>
+            <TextField fx:id="scoreField" promptText="Optional raw mark (e.g., 88)"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="form-input"/>
+
+            <Label text="Letter Grade:" GridPane.rowIndex="2" GridPane.columnIndex="2" styleClass="field-label"/>
+            <ComboBox fx:id="letterGradeCombo" promptText="--select Letter Grade--" maxWidth="Infinity"
+                      GridPane.rowIndex="2" GridPane.columnIndex="3" styleClass="form-combo"/>
+        </GridPane>
+
+        <!-- Form Buttons Row -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="addButton" text="+ Add Course" onAction="#handleAddCourse" styleClass="btn-primary"/>
+            <Button fx:id="clearFormButton" text="Clear Fields" onAction="#handleClearForm" styleClass="btn-secondary"/>
+            <Button fx:id="saveCoursesButton" text="Save" onAction="#handleSaveCourses" styleClass="btn-outline"/>
+            <Button fx:id="loadCoursesButton" text="Load" onAction="#handleLoadCourses" styleClass="btn-outline"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="sampleDataButton" text="Load Sample Data" onAction="#handleLoadSampleData" styleClass="btn-outline"/>
+        </HBox>
+    </VBox>
+
+    <!-- Table Section (Wireframe Match) -->
+    <VBox spacing="8" VBox.vgrow="ALWAYS" styleClass="card-box">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Enrolled Courses" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="deleteCourseButton" text="Delete Selected" onAction="#handleDeleteSelected" styleClass="btn-danger-outline"/>
+        </HBox>
+
+        <TableView fx:id="courseTable" VBox.vgrow="ALWAYS" styleClass="modern-table">
+            <columns>
+                <TableColumn fx:id="colNumber" text="#" prefWidth="45" styleClass="col-center"/>
+                <TableColumn fx:id="colTitle" text="Title" prefWidth="320"/>
+                <TableColumn fx:id="colCode" text="Code" prefWidth="120" styleClass="col-center"/>
+                <TableColumn fx:id="colCredit" text="Credit" prefWidth="80" styleClass="col-center"/>
+                <TableColumn fx:id="colLG" text="LG" prefWidth="70" styleClass="col-center"/>
+                <TableColumn fx:id="colGP" text="GP" prefWidth="90" styleClass="col-center"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+        </TableView>
+    </VBox>
+
+    <!-- Summary & Results Section (Wireframe Match) -->
+    <HBox spacing="16" alignment="BOTTOM_RIGHT" styleClass="card-box">
+        <!-- Status indicator badge -->
+        <VBox spacing="6" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+            <Label text="Academic Status Determination:" styleClass="summary-label-title"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="statusBadge" text="Status: Not Calculated" styleClass="status-badge-neutral"/>
+                <Label fx:id="statusDescLabel" text="Add courses and click Calculate." styleClass="status-desc"/>
+            </HBox>
+        </VBox>
+
+        <!-- Right Side: Totals & CGPA (matching wireframe) -->
+        <GridPane hgap="12" vgap="8" alignment="CENTER_RIGHT">
+            <columnConstraints>
+                <ColumnConstraints minWidth="130" halignment="RIGHT"/>
+                <ColumnConstraints minWidth="120" prefWidth="140"/>
+            </columnConstraints>
+
+            <Label text="Total Credit:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="summary-label"/>
+            <TextField fx:id="totalCreditField" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="summary-field"/>
+
+            <Label text="Total Grade Point:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="summary-label"/>
+            <TextField fx:id="totalGPField" editable="false" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="summary-field"/>
+
+            <Label text="CGPA:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="summary-label-bold"/>
+            <TextField fx:id="cgpaField" editable="false" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="summary-field-cgpa"/>
+        </GridPane>
+    </HBox>
+
+    <!-- Action Buttons Row (Wireframe: Calculate, Cancel) -->
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button fx:id="calculateButton" text="Calculate" onAction="#handleCalculate" styleClass="btn-calculate"/>
+        <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel" styleClass="btn-cancel"/>
+    </HBox>
+
+</VBox>

@@ -1,0 +1,10 @@
+com\dbu\cgpa\student\StudentPhotoValidatorTest.class
+com\dbu\cgpa\student\StudentRegistrationServiceTest$MemoryRepository.class
+com\dbu\cgpa\swing\StudentAcademicServiceTest.class
+com\dbu\cgpa\swing\TextFileFilterTest.class
+com\dbu\cgpa\model\CgpaCalculatorTest.class
+com\dbu\cgpa\io\CourseFileStoreTest.class
+com\dbu\cgpa\swing\StudentAcademicServiceTest$InMemoryRegistrarStore.class
+com\dbu\cgpa\AppLoginTest.class
+com\dbu\cgpa\model\GradingScaleTest.class
+com\dbu\cgpa\student\StudentRegistrationServiceTest.class
